@@ -1,0 +1,28 @@
+@Uniaraxa.API_HostAddress = http://localhost:5053
+
+GET {{Uniaraxa.API_HostAddress}}/api/jogos
+Accept: application/json
+
+###
+
+POST {{Uniaraxa.API_HostAddress}}/api/jogos
+Content-Type: application/json
+
+{
+  "titulo": "Horizon Forbidden West",
+  "genero": "Ação",
+  "anoLancamento": 2022,
+  "desenvolvedora": "Guerrilla Games",
+  "preco": 199.90,
+  "ativo": true
+}
+
+###
+
+GET {{Uniaraxa.API_HostAddress}}/api/jogos/ativos
+Accept: application/json
+
+###
+
+GET {{Uniaraxa.API_HostAddress}}/api/jogos/genero/Ação
+Accept: application/json

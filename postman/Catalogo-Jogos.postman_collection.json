@@ -1,0 +1,21 @@
+{
+  "info": {
+    "name": "API Catálogo de Jogos",
+    "description": "CRUD e consultas da API de catálogo de jogos. Execute Criar jogo antes das operações que usam {{jogoId}}.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5053" },
+    { "key": "jogoId", "value": "1" }
+  ],
+  "item": [
+    { "name": "Listar jogos", "request": { "method": "GET", "url": "{{baseUrl}}/api/jogos" } },
+    { "name": "Buscar jogo por ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/jogos/{{jogoId}}" } },
+    { "name": "Criar jogo", "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('jogoId', pm.response.json().id);"] } }], "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Horizon Forbidden West\",\n  \"genero\": \"Ação\",\n  \"anoLancamento\": 2022,\n  \"desenvolvedora\": \"Guerrilla Games\",\n  \"preco\": 199.90,\n  \"ativo\": true\n}" }, "url": "{{baseUrl}}/api/jogos" } },
+    { "name": "Atualizar jogo", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Horizon Forbidden West\",\n  \"genero\": \"Ação\",\n  \"anoLancamento\": 2022,\n  \"desenvolvedora\": \"Guerrilla Games\",\n  \"preco\": 149.90,\n  \"ativo\": true\n}" }, "url": "{{baseUrl}}/api/jogos/{{jogoId}}" } },
+    { "name": "Excluir jogo", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/jogos/{{jogoId}}" } },
+    { "name": "Buscar por gênero", "request": { "method": "GET", "url": "{{baseUrl}}/api/jogos/genero/Ação" } },
+    { "name": "Listar ativos", "request": { "method": "GET", "url": "{{baseUrl}}/api/jogos/ativos" } },
+    { "name": "Validar título duplicado (esperado: 409)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Horizon Forbidden West\",\n  \"genero\": \"Ação\",\n  \"anoLancamento\": 2022,\n  \"desenvolvedora\": \"Guerrilla Games\",\n  \"preco\": 199.90,\n  \"ativo\": true\n}" }, "url": "{{baseUrl}}/api/jogos" } }
+  ]
+}
